@@ -1,25 +1,32 @@
 # Roadmap: GameChanger Ingester
 
-## Phase 1: Foundation & Interception (Current)
+## Phase 1: Foundation & Interception (Complete)
 *Goal: Prove we can reliably get raw data from gc.com using Playwright.*
 
 **Requirements:** [PH1-01, PH1-02, PH1-03, PH1-04]
 
 **Plans:** 2 plans
-- [ ] phase-1-01-PLAN.md — Environment setup and CLI scaffolding.
-- [ ] phase-1-02-PLAN.md — Interception logic and data persistence.
+- [x] phase-1-01-PLAN.md — Environment setup and CLI scaffolding.
+- [x] phase-1-02-PLAN.md — Interception logic and data persistence.
 
-- [ ] PH1-01: Scaffolding: Setup Python environment with Playwright.
-- [ ] PH1-02: Browser Automation: Create a script that opens a game page.
-- [ ] PH1-03: Network Interception: Capture the `events` or `stats` JSON from network traffic.
-- [ ] PH1-04: Data Persistence: Save raw captured JSON to disk.
+- [x] PH1-01: Scaffolding: Setup Python environment with Playwright.
+- [x] PH1-02: Browser Automation: Create a script that opens a game page.
+- [x] PH1-03: Network Interception: Capture the `events` or `stats` JSON from network traffic.
+- [x] PH1-04: Data Persistence: Save raw captured JSON to disk.
 
 ## Phase 2: Data Structuring & CLI
 *Goal: Transform raw data into usable formats and provide a user-friendly way to run the tool.*
-- [ ] Schema Mapping: Define internal models for Games, Teams, and Plays.
-- [ ] Data Parser: Convert raw GC JSON to the internal models.
-- [ ] CLI Implementation: Create `main.py` with arguments for `--game-id`, `--team-id`, and `--output`.
-- [ ] Multi-format Export: Add support for CSV and structured JSON exports.
+
+**Requirements:** [PH2-01, PH2-02, PH2-03, PH2-04]
+
+**Plans:** 2 plans
+- [ ] phase-2-01-PLAN.md — Data Models & Parser Logic.
+- [ ] phase-2-02-PLAN.md — CLI & Exporters.
+
+- [ ] PH2-01: Schema Mapping: Define internal models for Games, Teams, and Plays using Pydantic.
+- [ ] PH2-02: Data Parser: Convert raw GC JSON to the internal models.
+- [ ] PH2-03: CLI Implementation: Refactor to Typer and add subcommands.
+- [ ] PH2-04: Multi-format Export: Add support for CSV and structured JSON exports.
 
 ## Phase 3: Advanced Ingestion & Display
 *Goal: Improve performance and add a light web interface.*
