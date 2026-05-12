@@ -5,6 +5,8 @@ description = "Ingest softball game data from GameChanger"
 authors = [
     {name = "Ryan"}
 ]
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
     "playwright (>=1.59.0,<2.0.0)",
@@ -12,7 +14,10 @@ dependencies = [
     "pydantic (>=2.0.0,<3.0.0)",
     "typer (>=0.15.1,<0.16.0)",
     "pandas (>=2.2.0,<3.0.0)",
-    "rich (>=13.9.4,<14.0.0)"
+    "rich (>=13.9.4,<14.0.0)",
+    "fastapi (>=0.136.1,<0.137.0)",
+    "uvicorn (>=0.46.0,<0.47.0)",
+    "jinja2 (>=3.1.6,<4.0.0)"
 ]
 
 [project.scripts]
@@ -20,6 +25,7 @@ gc-ingest = "gc_ingester.main:main"
 
 [tool.poetry]
 packages = [{include = "gc_ingester", from = "src"}]
+include = ["src/gc_ingester/web/templates/*.html"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

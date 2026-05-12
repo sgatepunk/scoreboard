@@ -14,23 +14,23 @@
 - [x] PH1-03: Network Interception: Capture the `events` or `stats` JSON from network traffic.
 - [x] PH1-04: Data Persistence: Save raw captured JSON to disk.
 
-## Phase 2: Data Structuring & CLI
+## Phase 2: Data Structuring & CLI (Complete)
 *Goal: Transform raw data into usable formats and provide a user-friendly way to run the tool.*
 
 **Requirements:** [PH2-01, PH2-02, PH2-03, PH2-04]
 
 **Plans:** 2 plans
-- [ ] phase-2-01-PLAN.md — Data Models & Parser Logic.
-- [ ] phase-2-02-PLAN.md — CLI & Exporters.
+- [x] phase-2-01-PLAN.md — Data Models & Parser Logic.
+- [x] phase-2-02-PLAN.md — CLI & Exporters.
 
-- [ ] PH2-01: Schema Mapping: Define internal models for Games, Teams, and Plays using Pydantic.
-- [ ] PH2-02: Data Parser: Convert raw GC JSON to the internal models.
-- [ ] PH2-03: CLI Implementation: Refactor to Typer and add subcommands.
-- [ ] PH2-04: Multi-format Export: Add support for CSV and structured JSON exports.
+- [x] PH2-01: Schema Mapping: Define internal models for Games, Teams, and Plays using Pydantic.
+- [x] PH2-02: Data Parser: Convert raw GC JSON to the internal models.
+- [x] PH2-03: CLI Implementation: Refactor to Typer and add subcommands.
+- [x] PH2-04: Multi-format Export: Add support for CSV and structured JSON exports.
 
 ## Phase 3: Advanced Ingestion & Display
 *Goal: Improve performance and add a light web interface.*
-- [ ] Team-Level Discovery: Automatically find all game IDs for a given team.
-- [ ] Web Dashboard (Optional): A simple FastAPI server to visualize the ingested data.
+- [x] Team-Level Discovery: Automatically find all game IDs for a given team.
 - [ ] Error Handling & Retries: Robust handling of network failures and site changes.
+- [ ] Web Dashboard (Optional): A simple FastAPI server to visualize the ingested data.
 - [ ] Packaging: Make the tool installable via `pip` or `poetry`.

@@ -1,0 +1,12 @@
+{
+  "id": "game-123",
+  "startTime": "2024-05-20T18:00:00Z",
+  "opponentName": "Strikers",
+  "homeAway": "home",
+  "status": "scheduled",
+  "isScored": true,
+  "score": {
+    "teamScore": 5,
+    "opponentScore": 2
+  }
+}

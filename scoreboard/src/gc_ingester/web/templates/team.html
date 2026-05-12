@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Team {{ team_id }} - GC Ingester{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+    <h1 class="text-3xl font-bold">Team: {{ team_id }}</h1>
+    <div class="space-x-4">
+        <a href="/api/teams/{{ team_id }}/schedule" target="_blank" class="text-xs bg-gray-200 px-2 py-1 rounded hover:bg-gray-300">Raw JSON API</a>
+        <a href="/" class="text-blue-500 hover:underline">&larr; Back to Teams</a>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Opponent</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for game in schedule %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ game.start_ts or game.date or "N/A" }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {{ game.opponent_team.name if game.opponent_team else game.opponent or "Unknown" }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                        {% if game.game_status == 'completed' %}bg-green-100 text-green-800
+                        {% elif game.game_status in ['live', 'streaming', 'in_progress'] %}bg-red-100 text-red-800 animate-pulse
+                        {% else %}bg-blue-100 text-blue-800{% endif %}">
+                        {{ game.game_status or game.status }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <a href="/game/{{ game.id or game.game_id }}" class="text-blue-600 hover:text-blue-900">View Details</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="px-6 py-4 text-center text-gray-500">No games found in schedule.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

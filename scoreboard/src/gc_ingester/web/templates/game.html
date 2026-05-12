@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Game Details - GC Ingester{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+    <h1 class="text-3xl font-bold">Game Details</h1>
+    <div class="space-x-4">
+        <a href="/api/games/{{ game.id or game.game_id }}" target="_blank" class="text-xs bg-gray-200 px-2 py-1 rounded hover:bg-gray-300">Raw JSON API</a>
+        <a href="javascript:history.back()" class="text-blue-500 hover:underline">&larr; Back</a>
+    </div>
+</div>
+
+<div class="bg-white p-8 rounded-lg shadow-md mb-8">
+    <div class="flex flex-col md:flex-row justify-around items-center text-center space-y-6 md:space-y-0">
+        <div>
+            <p class="text-gray-500 uppercase tracking-widest text-xs mb-2">Team</p>
+            <h2 class="text-2xl font-bold">Our Team</h2>
+            <p class="text-5xl font-extrabold mt-2 text-blue-600">
+                {{ game.score.team if game.score else 0 }}
+            </p>
+        </div>
+        
+        <div class="text-gray-300 text-4xl font-light italic">VS</div>
+        
+        <div>
+            <p class="text-gray-500 uppercase tracking-widest text-xs mb-2">Opponent</p>
+            <h2 class="text-2xl font-bold">
+                {{ game.opponent_team.name if game.opponent_team else game.opponent or "Unknown" }}
+            </h2>
+            <p class="text-5xl font-extrabold mt-2 text-red-600">
+                {{ game.score.opponent_team if game.score else 0 }}
+            </p>
+        </div>
+    </div>
+    
+    <div class="mt-8 pt-8 border-t border-gray-100 flex flex-wrap justify-center gap-8 text-sm">
+        <div>
+            <span class="text-gray-500">Date:</span> 
+            <span class="font-medium ml-1">{{ game.start_ts or game.date or "N/A" }}</span>
+        </div>
+        <div>
+            <span class="text-gray-500">Status:</span> 
+            <span class="font-medium ml-1 capitalize">{{ game.game_status or game.status or "N/A" }}</span>
+        </div>
+        <div>
+            <span class="text-gray-500">ID:</span> 
+            <span class="font-medium ml-1 text-xs text-gray-400">{{ game.id or game.game_id }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-xl font-bold mb-4">Raw Data (JSON)</h3>
+    <pre class="bg-gray-900 text-green-400 p-4 rounded overflow-auto max-h-96 text-xs">{{ game | tojson(indent=2) }}</pre>
+</div>
+{% endblock %}
