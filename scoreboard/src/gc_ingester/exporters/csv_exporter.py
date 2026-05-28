@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-from typing import Union, List, Any
+from typing import Union, List
 from pydantic import BaseModel
 
 def export_to_csv(model: Union[BaseModel, List[BaseModel]], output_path: Union[str, Path]):

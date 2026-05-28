@@ -1,0 +1,35 @@
+site_name: GameChanger Ingester
+site_url: https://ryan.github.io/scoreboard/
+site_description: Ingest softball game data from GameChanger
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Getting Started: GETTING_STARTED.md
+  - Operation Manual: OPERATION_MANUAL.md
+  - User Guide: USAGE.md
+  - Developer Guide: DEVELOPER.md
+  - Contributing: CONTRIBUTING.md
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - extra
+  - toc:
+      permalink: true

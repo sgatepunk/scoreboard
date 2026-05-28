@@ -28,9 +28,15 @@
 - [x] PH2-03: CLI Implementation: Refactor to Typer and add subcommands.
 - [x] PH2-04: Multi-format Export: Add support for CSV and structured JSON exports.
 
-## Phase 3: Advanced Ingestion & Display
+## Phase 3: Advanced Ingestion & Display (Complete)
 *Goal: Improve performance and add a light web interface.*
 - [x] Team-Level Discovery: Automatically find all game IDs for a given team.
-- [ ] Error Handling & Retries: Robust handling of network failures and site changes.
-- [ ] Web Dashboard (Optional): A simple FastAPI server to visualize the ingested data.
-- [ ] Packaging: Make the tool installable via `pip` or `poetry`.
+- [x] Error Handling & Retries: Robust handling of network failures and site changes.
+- [x] Web Dashboard: A simple FastAPI server to visualize the ingested data.
+- [x] Packaging: Make the tool installable via `pip` or `poetry`.
+
+## Phase 7: Continuous Integration & Delivery (Complete)
+*Goal: Automate quality control and documentation deployment.*
+- [x] Static Analysis: Integrate Ruff and Mypy for linting and type checking.
+- [x] Automated Testing: Run pytest in GitHub Actions.
+- [x] Documentation Site: Auto-deploy MkDocs site to GitHub Pages.

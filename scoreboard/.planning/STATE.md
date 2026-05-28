@@ -13,16 +13,15 @@
 - [x] Phase 1 completed.
 - [x] Phase 2 completed.
 - [x] Phase 3 completed.
-    - [x] phase-3-01: Team Discovery.
-    - [x] phase-3-02: Advanced Error Handling & Retries.
-    - [x] phase-3-03: Web Dashboard.
-    - [x] phase-3-04: Packaging.
 - [x] Phase 4 completed.
-    - [x] phase-4-01: Live Game Support.
-    - [x] phase-4-02: JSON API Endpoints.
+- [x] Phase 5 completed.
+- [x] Phase 6 completed.
+    - [x] phase-6-01: Comprehensive Documentation.
+- [x] Phase 7 completed.
+    - [x] phase-7-01: Automated CI/CD & Documentation.
 
 ## Active Tasks
-- [ ] None.
+- [x] None.
 
 ## Decisions
 - **Decision 001**: Use Playwright Interception. Why: `gc-signature` makes direct API requests too difficult to maintain. Interception "cheats" by letting the browser do the work.

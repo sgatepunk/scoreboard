@@ -9,7 +9,7 @@ def discover_games(team_url: str, headless: bool = True, timeout: int = 30000, r
     Navigates to a team's schedule page and extracts game IDs and metadata.
     Includes simple retry logic for transient failures.
     """
-    discovered_games = []
+    discovered_games: List[Dict[str, Any]] = []
     attempt = 0
     success = False
 
@@ -54,7 +54,9 @@ def discover_games(team_url: str, headless: bool = True, timeout: int = 30000, r
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(headless=headless)
-                context = browser.new_context()
+                context = browser.new_context(
+                    user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+                )
                 page = context.new_page()
                 
                 target_url = team_url
@@ -73,7 +75,8 @@ def discover_games(team_url: str, headless: bool = True, timeout: int = 30000, r
                         print("No JSON schedule intercepted. Attempting DOM scraping...")
                         links = page.query_selector_all("a[href*='/games/']")
                         for link in links:
-                            href = link.get_attribute("href")
+                            href = link.get_attribute("href") or ""
+                            print(f"DEBUG: Found link href: {href}")
                             match = re.search(r'/games/([^/]+)', href)
                             if match:
                                 gid = match.group(1)

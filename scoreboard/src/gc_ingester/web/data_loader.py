@@ -30,7 +30,7 @@ class DataLoader:
 
     def list_teams(self) -> List[Dict[str, str]]:
         """Lists all teams found in discovery data."""
-        teams = []
+        teams: List[Dict[str, str]] = []
         discovery_dir = self.data_root / "discovery"
         if not discovery_dir.exists():
             return teams

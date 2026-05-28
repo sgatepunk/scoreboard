@@ -32,9 +32,13 @@ def run_interceptor(url: str, headless: bool = True, timeout: int = 30000, retri
         print(f"Starting interception on: {url} (Attempt {attempt + 1})")
         
         def handle_response(response: Response):
+            content_type = response.headers.get("content-type", "")
+            # DIAGNOSTIC: Log all JSON responses
+            if "application/json" in content_type:
+                print(f"DEBUG: JSON Response from: {response.url}")
+
             # We only care about GC API responses that are JSON
-            if "api.team-manager.gc.com" in response.url:
-                content_type = response.headers.get("content-type", "")
+            if any(x in response.url for x in ["api.team-manager.gc.com", "api.gc.com", "web.gc.com"]):
                 if "application/json" in content_type:
                     try:
                         data = response.json()
@@ -47,7 +51,9 @@ def run_interceptor(url: str, headless: bool = True, timeout: int = 30000, retri
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(headless=headless)
-                context = browser.new_context()
+                context = browser.new_context(
+                    user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+                )
                 page = context.new_page()
                 
                 # Register response handler
@@ -57,6 +63,15 @@ def run_interceptor(url: str, headless: bool = True, timeout: int = 30000, retri
                     page.goto(url, wait_until="networkidle", timeout=timeout)
                     # Give it a few extra seconds to capture late-loading data
                     time.sleep(5)
+                    
+                    print(f"DEBUG: Final URL after navigation: {page.url}")
+                    
+                    # DIAGNOSTIC: Dump HTML
+                    html = page.content()
+                    with open("debug_page.html", "w", encoding="utf-8") as f:
+                        f.write(html)
+                    print("DEBUG: Page content dumped to debug_page.html")
+                    
                     success = True # Navigation succeeded
                 except Exception as e:
                     print(f"Navigation error on attempt {attempt + 1}: {e}")
